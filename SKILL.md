@@ -43,9 +43,10 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 
 1. 输出或提问前先读取当前任务。若存在 `awaiting_clarification`，只呈现 Router 已记录的唯一问题，不要再自行问一遍。
 2. 发现会改变目标、页面范围、信息架构、核心字段、业务规则或验收的缺失时，提交 `status=awaiting_clarification`，并将 `target_phase` 指向最早受影响的需求阶段；停止出图、Figma 和下游交付。纯视觉默认值不构成该缺失。
-3. 生成视觉稿并内部检查后，提交 `phase=visuals`、`status=ready`，附视觉稿/提示词引用、已确认页面范围和 `material_gaps`。用户确认视觉稿仍要由 Router 的正式确认凭证记录。
-4. 视觉稿确认后，必须写入 `figma_delivery.decision`：`required` 仅限用户明确需要可编辑/可点击/演示的 Figma；`skipped` 表示本次以静态视觉稿交付；`undecided` 只允许打开一个“是否需要 Figma”的澄清问题。不要默认进入 Figma。
-5. 只有 `required` 时才运行 Figma 预检。`available` 才可写入；`unavailable` 只阻塞 Figma；`unknown` 不能当作可用，必须在实际写入前再次验证。
+3. 已有 Router 未答问题时，用户补充“要 Figma”、视觉偏好或无关素材只能记为事件，不能替代问题答案；只有后续重大变更明确使该问题失效时，才可显式 `supersede_clarification` 并写明原因。
+4. 生成视觉稿并内部检查后，提交 `phase=visuals`、`status=ready`，附视觉稿/提示词引用、已确认页面范围和 `material_gaps`。用户确认视觉稿仍要由 Router 的正式确认凭证记录。
+5. 视觉稿确认后，必须写入 `figma_delivery.decision`：`required` 仅限用户明确需要可编辑/可点击/演示的 Figma；`skipped` 表示本次以静态视觉稿交付；`undecided` 只允许打开一个“是否需要 Figma”的澄清问题。不要默认进入 Figma。
+6. 只有 `required` 时才运行 Figma 预检。`available` 才可写入；`unavailable` 只阻塞 Figma；`unknown` 不能当作可用，必须在实际写入前再次验证。
 
 不发送完整对话、隐私数据或未证实的产物引用。
 

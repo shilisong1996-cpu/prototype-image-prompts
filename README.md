@@ -21,7 +21,7 @@
 
 ### 接入 Product Workflow Router 时
 
-Router 不是使用本 Skill 的前置条件。已有 Router task 时，按 [交接信封 v1](https://github.com/shilisong1996-cpu/product-workflow-router/blob/main/contracts/handoff-envelope.md) 读取/写入产物、缺口和交付决定：已有未关闭澄清项时不重复提问；业务缺口回到最早受影响的需求阶段；视觉确认后明确 `figma_delivery` 为 `required`、`skipped` 或 `undecided`。只有 `required` 才预检 Figma 能力，`unknown` 不能当作可写入。
+Router 不是使用本 Skill 的前置条件。已有 Router task 时，按 [交接信封 v1](https://github.com/shilisong1996-cpu/product-workflow-router/blob/main/contracts/handoff-envelope.md) 读取/写入产物、缺口和交付决定：已有未关闭澄清项时不重复提问，Figma 选择或无关补充也不能自动关闭它；业务缺口回到最早受影响的需求阶段；视觉确认后明确 `figma_delivery` 为 `required`、`skipped` 或 `undecided`。只有 `required` 才预检 Figma 能力，`unknown` 不能当作可写入。
 
 ### 出图前
 
