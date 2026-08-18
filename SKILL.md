@@ -36,6 +36,7 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 2. 用户明确说“只要提示词”时，只交付提示词包；用户说“出图/生图”时，在第一步内部完成通用/逐页提示词并立即用图像生成工具产出视觉稿。可将提示词随视觉稿一并给出，但不得把“确认提示词”设为单独阶段或等待点。
 3. 只输出有材料依据的功能、角色、字段、状态、权限与流程。不要为了凑页面自行发明菜单、审核流、数据或功能。
 4. 有现成视觉参考时，以参考为最高视觉基准；没有参考时，建立一致、克制、可读的视觉系统，避免“炫技型概念图”。
+5. 如果输入提供 `requirements_snapshot/v1`，先核对其 `status`、`basis_revision`、六类事实、`material_gaps` 和引用；`ready` 的已确认/有证据事实可直接作为出图依据，`safe_default` 必须在提示词包中保留为默认项，任何 `unknown` 或 material gap 都按本 Skill 的一次一问规则处理。这个格式可以来自任意工具，不要求安装其他 Skill。
 
 ## Router 交接（仅在任务已提供 Router task ID、桥接命令或 MCP 工具时）
 
@@ -65,6 +66,14 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 - **交付意图仍不明确**：只问一个决策问题，例如：`视觉稿通过后，本次是交付这组设计图，还是还需要可编辑、可连线的 Figma 原型？` 不要默认进入 Figma。
 
 只有命中“必须进入 Figma”时，才将已确认页面送入 Figma，原生复刻为可编辑、可连线的交互原型，并完成内部多轮截图和连线验证。用户未确认视觉稿时，任何 Figma 复刻都不得开始。
+
+### Figma 能力自闭环
+
+Figma 不是本 Skill 的安装前置：只要交付止于提示词或静态视觉稿，完全不检查、安装或调用 Figma。仅在用户明确需要 Figma 后，读取 [`references/figma-capability-contract-v1.md`](references/figma-capability-contract-v1.md)，逐项验证目标文件访问、原生节点写入、SVG、截图检查，以及必要时的关键连线能力。
+
+- 所有适用能力可用，才进入 Figma 复刻；当前客户端有专用 Figma 指令时，先加载它们再操作。
+- 任一适用能力不可用或未知时，必须明确 `figma_delivery/v1.status=blocked`、缺失能力和检查依据；不得把扁平图片或虚构链接说成 Figma 原型。
+- Figma 明确必需但能力缺失时，只问一个决策：接入具备能力的 Figma 提供方，还是以“Figma 交接包”结束。本 Skill 可以自主生成交接包，但它不是 Figma 完成态。
 
 ## 出图准备度判断
 
@@ -134,7 +143,7 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 5. **补全必要连线**：为已确认的关键用户路径创建可点击热点/原型连线，例如列表到详情、主按钮到下一页、关闭/返回、关键弹窗或抽屉。没有已确认流程的地方，不要捏造交互。
 6. **第二轮与最终验收**：修正首轮问题后，对每个 Frame 重新截图并逐页对照已通过视觉稿，检查真实文案、字体、图标、色彩、状态、空白、裁切和重叠；同时确认静态图像没有模糊、变形、错误裁切或遮挡关键内容。再从原型起点逐条点击关键连线，确认跳转目标和返回/关闭路径正确。只有连续两轮内部视觉检查通过，且 Figma 文件链接/`fileKey`、已复刻 Frame、可验证截图和关键连线都具备，才能说“原型完成”。
 
-执行 Figma 阶段时，必须加载并遵循 `figma-create-new-file`（仅在新建文件时）、`figma-use` 和 `figma-generate-design` 的现行规则；用增量方式搭建，所有写入后视觉检查。Figma 实际写入在本次明确需要可编辑原型时是强制交付，不需要时不得为了走流程而执行。
+执行 Figma 阶段时，在当前客户端具备对应能力后，必须加载并遵循该客户端的现行 Figma 操作规则；在 Codex 中，这包括 `figma-create-new-file`（仅在新建文件时）、`figma-use` 和 `figma-generate-design`。用增量方式搭建，所有写入后视觉检查。Figma 实际写入在本次明确需要可编辑原型且预检通过时是强制交付；不需要时不得为了走流程而执行。
 
 ### 4. 锁定全局视觉母提示词
 
