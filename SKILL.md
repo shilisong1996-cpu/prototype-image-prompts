@@ -37,6 +37,18 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 3. 只输出有材料依据的功能、角色、字段、状态、权限与流程。不要为了凑页面自行发明菜单、审核流、数据或功能。
 4. 有现成视觉参考时，以参考为最高视觉基准；没有参考时，建立一致、克制、可读的视觉系统，避免“炫技型概念图”。
 
+## Router 交接（仅在任务已提供 Router task ID、桥接命令或 MCP 工具时）
+
+本 Skill 仍独立判断材料能否出图；Router 不改变其调用边界。接入 Router 时，使用其 [交接信封 v1](https://github.com/shilisong1996-cpu/product-workflow-router/blob/main/contracts/handoff-envelope.md)：
+
+1. 输出或提问前先读取当前任务。若存在 `awaiting_clarification`，只呈现 Router 已记录的唯一问题，不要再自行问一遍。
+2. 发现会改变目标、页面范围、信息架构、核心字段、业务规则或验收的缺失时，提交 `status=awaiting_clarification`，并将 `target_phase` 指向最早受影响的需求阶段；停止出图、Figma 和下游交付。纯视觉默认值不构成该缺失。
+3. 生成视觉稿并内部检查后，提交 `phase=visuals`、`status=ready`，附视觉稿/提示词引用、已确认页面范围和 `material_gaps`。用户确认视觉稿仍要由 Router 的正式确认凭证记录。
+4. 视觉稿确认后，必须写入 `figma_delivery.decision`：`required` 仅限用户明确需要可编辑/可点击/演示的 Figma；`skipped` 表示本次以静态视觉稿交付；`undecided` 只允许打开一个“是否需要 Figma”的澄清问题。不要默认进入 Figma。
+5. 只有 `required` 时才运行 Figma 预检。`available` 才可写入；`unavailable` 只阻塞 Figma；`unknown` 不能当作可用，必须在实际写入前再次验证。
+
+不发送完整对话、隐私数据或未证实的产物引用。
+
 ## 用户可感知的流程
 
 ### 第一步：生图验证
