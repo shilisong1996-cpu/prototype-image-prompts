@@ -1,4 +1,4 @@
 interface:
-  display_name: "生图验证与 Figma 原型"
-  short_description: "从逐页生图验证到Figma可编辑交互原型复刻的完整闭环交付"
-  default_prompt: "Use $prototype-image-prompts to assess my materials, validate generated prototype images, then recreate approved screens in Figma."
+  display_name: "生图验证与可选 Figma 原型"
+  short_description: "先逐页生图验证；仅在需要时复刻可编辑 Figma 原型"
+  default_prompt: "Use $prototype-image-prompts to validate generated UI visuals, then create an editable Figma prototype only if I need one."

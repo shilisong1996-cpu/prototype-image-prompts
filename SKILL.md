@@ -1,11 +1,11 @@
 ---
 name: prototype-image-prompts
-description: "Use only for a new product UI visual-prototype workflow: assess whether the supplied scenario is sufficient, create detailed prompts, generate one or more UI images for visual validation, then recreate user-approved screens as editable, connected Figma prototypes. Trigger on requests such as 出图、生图、画页面、页面提示词、原型图提示词、设计图提示词, or 明确的先出图确认再 Figma 复刻. It may also deliver prompts only when explicitly requested. Do not use for requirement clarification without a visual deliverable, PRDs or prose documents, ordinary photo/image editing, posters or illustrations with no product UI, isolated existing-Figma edits, or code implementation without this image-validation-to-Figma workflow."
+description: "Use only for a new product UI visual-prototype workflow: assess whether the supplied scenario is sufficient, create detailed prompts, and generate one or more UI images for visual validation; after approval, recreate screens as editable, connected Figma prototypes only when the user requires an editable prototype or interactive demonstration. Trigger on requests such as 出图、生图、画页面、页面提示词、原型图提示词、设计图提示词, or 明确的先出图确认再 Figma 复刻. It may also deliver prompts only when explicitly requested. Do not use for requirement clarification without a visual deliverable, PRDs or prose documents, ordinary photo/image editing, posters or illustrations with no product UI, isolated existing-Figma edits, or code implementation without this image-validation workflow."
 ---
 
 # 原型生图提示词
 
-将现有需求材料转为可复制的视觉生成提示词，并把通过验证的视觉稿复刻为 Figma 可编辑原型；不写成 PRD、流程图或泛泛的页面目录。它自己判断“能否出图”，不依赖其他需求澄清 Skill。对用户而言，整个交付只有“生图验证”和“确认后 Figma 复刻”两步。
+将现有需求材料转为可复制的视觉生成提示词并生成视觉稿；用户确认后，只有在需要可编辑原型或交互演示时才复刻为 Figma 原型。它不写成 PRD、流程图或泛泛的页面目录，且自己判断“能否出图”，不依赖其他需求澄清 Skill。
 
 ## 调用边界
 
@@ -28,7 +28,7 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 4. 已有视觉稿或 Figma 稿，目标是把它实现为网页/应用代码，而不是先视觉验证再 Figma 复刻：使用设计转代码或前端实现能力。
 5. 只要回答、翻译、总结、评审意见、视觉灵感或页面目录，不需要生成可验证 UI 视觉稿：直接按对应任务处理。
 
-**边界判断**：如果交付主线是“生成 UI 视觉稿 → 用户确认 → Figma 可编辑原型”，就用本 Skill；如果任一环节不在交付范围内，则不要为了走流程而调用它。纯“只要提示词”是唯一允许在第一步结束的例外。
+**边界判断**：如果交付主线包含“生成 UI 视觉稿并由用户验证”，就用本 Skill；确认后的 Figma 复刻仅在需要可编辑设计稿或交互演示时执行。纯“只要提示词”可在提示词包阶段结束；“要视觉稿但不需要 Figma”可在视觉稿确认后结束。
 
 ## 前置与边界
 
@@ -37,15 +37,21 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 3. 只输出有材料依据的功能、角色、字段、状态、权限与流程。不要为了凑页面自行发明菜单、审核流、数据或功能。
 4. 有现成视觉参考时，以参考为最高视觉基准；没有参考时，建立一致、克制、可读的视觉系统，避免“炫技型概念图”。
 
-## 用户可感知的两步流程
+## 用户可感知的流程
 
 ### 第一步：生图验证
 
 判断材料是否足够后，内部完成出图清单、通用视觉母提示词和逐页提示词，随即生成视觉稿并进行内部检查。向用户展示视觉稿（提示词可附在同一交付中），等待用户对**视觉稿**给出“通过/修改”结论；不要要求用户先确认提示词。
 
-### 第二步：确认后 Figma 复刻
+### 视觉确认后的交付决策
 
-只将用户确认通过的视觉稿送入 Figma，原生复刻为可编辑、可连线的交互原型，并完成内部多轮截图和连线验证。用户未确认视觉稿时，这一步不得开始。
+用户确认视觉稿后，先根据其已表达的交付目标决定是否需要 Figma；不要把 Figma 当成所有生图任务的默认必经环节。
+
+- **必须进入 Figma**：用户明确要 Figma 文件、可编辑设计稿、可点击原型、关键连线、演示交互，或已明确采用“先出图确认，再 Figma 复刻”。
+- **可以在视觉稿结束**：用户只要页面提示词、设计图、视觉方案、静态评审稿，或明确说不需要 Figma / 不需要交互原型。
+- **交付意图仍不明确**：只问一个决策问题，例如：`视觉稿通过后，本次是交付这组设计图，还是还需要可编辑、可连线的 Figma 原型？` 不要默认进入 Figma。
+
+只有命中“必须进入 Figma”时，才将已确认页面送入 Figma，原生复刻为可编辑、可连线的交互原型，并完成内部多轮截图和连线验证。用户未确认视觉稿时，任何 Figma 复刻都不得开始。
 
 ## 出图准备度判断
 
@@ -83,13 +89,13 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 将“通用视觉母提示词”与每张页面提示词合并后，调用图像生成工具逐张生成；一组页面保持同一视觉系统。生成图仅用于**视觉验证**，不是最终原型交付物。
 
 1. 每张图生成后，检查是否符合已确认的页面范围、核心模块、关键按钮、状态、可读中文、画布和视觉基准；有参考图时逐项比对。
-2. 发现偏差时，先修改对应页面提示词，再重新生成该张图；不要带着已知错误进入 Figma。
-3. 向用户展示待验证图，并明确等待“通过/按这版复刻到 Figma”或具体修改意见。用户未确认前，绝不开始 Figma 复刻。
-4. 用户确认一组中的部分页面时，只将已确认页面送入 Figma；其余页面继续留在生图验证阶段。
+2. 发现偏差时，先修改对应页面提示词，再重新生成该张图；不要带着已知错误交付，如后续需要 Figma，也不得带错进入复刻。
+3. 向用户展示待验证图，并明确等待“通过”/“按这版复刻到 Figma”或具体修改意见。用户未确认前，绝不开始 Figma 复刻。
+4. 用户确认一组中的部分页面时，若本次需要 Figma，只将已确认页面送入复刻；其余页面继续留在生图验证阶段。若不需要 Figma，交付已确认页面的视觉稿即可。
 
-### 3. 将确认视觉稿原生复刻到 Figma
+### 3. （条件执行）将确认视觉稿原生复刻到 Figma
 
-用户明确确认视觉稿后，必须交付真正的 Figma 原型，而不是只返回图片、提示词或静态截图。
+仅当“视觉确认后的交付决策”为需要 Figma 时，才必须交付真正的 Figma 原型，而不是只返回图片、提示词或静态截图。若结论为“不需要 Figma”，跳过本节，并以已确认的视觉稿、逐页提示词、画布规格和默认项作为最终交付。
 
 #### 复刻强制规则
 
@@ -115,7 +121,7 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 5. **补全必要连线**：为已确认的关键用户路径创建可点击热点/原型连线，例如列表到详情、主按钮到下一页、关闭/返回、关键弹窗或抽屉。没有已确认流程的地方，不要捏造交互。
 6. **第二轮与最终验收**：修正首轮问题后，对每个 Frame 重新截图并逐页对照已通过视觉稿，检查真实文案、字体、图标、色彩、状态、空白、裁切和重叠；同时确认静态图像没有模糊、变形、错误裁切或遮挡关键内容。再从原型起点逐条点击关键连线，确认跳转目标和返回/关闭路径正确。只有连续两轮内部视觉检查通过，且 Figma 文件链接/`fileKey`、已复刻 Frame、可验证截图和关键连线都具备，才能说“原型完成”。
 
-执行 Figma 阶段时，必须加载并遵循 `figma-create-new-file`（仅在新建文件时）、`figma-use` 和 `figma-generate-design` 的现行规则；用增量方式搭建，所有写入后视觉检查。Figma 实际写入是本 Skill 的后半段交付，不是可选建议。
+执行 Figma 阶段时，必须加载并遵循 `figma-create-new-file`（仅在新建文件时）、`figma-use` 和 `figma-generate-design` 的现行规则；用增量方式搭建，所有写入后视觉检查。Figma 实际写入在本次明确需要可编辑原型时是强制交付，不需要时不得为了走流程而执行。
 
 ### 4. 锁定全局视觉母提示词
 
@@ -184,11 +190,11 @@ description: "Use only for a new product UI visual-prototype workflow: assess wh
 2. 每页都覆盖画布、布局、层级、真实文字/示例数据、按钮尺寸/状态、当前业务状态和禁止项。
 3. 页面之间不冲突：菜单、字段、状态流转、权限和视觉 token 与最终需求一致。
 4. 需求里未确认的视觉默认值明确标记为“默认”；会影响页面内容、数量或信息架构的业务空缺，先主动确认而不以默认值伪造。
-5. 用户要求“出图”时，已输出并检查待验证视觉稿；用户明确确认后，已在 Figma 原生复刻相应页面、关键连线，并完成至少两轮内部截图/连线验证。用户要求“只要提示词”时，才在提示词包阶段结束。
+5. 用户要求“出图”时，已输出并检查待验证视觉稿；视觉稿确认后，已记录“需要 Figma / 不需要 Figma”的交付结论。仅在需要 Figma 时，才检查原生复刻、关键连线和至少两轮内部截图/连线验证。
 
 ## 简短交付格式
 
-按以下两步交付；用户要求“只要提示词”时例外地只交付第一步中的提示词部分：
+按以下流程交付；用户要求“只要提示词”时只交付第一步中的提示词部分：
 
 1. `第一步｜生图验证`：出图范围、通用视觉母提示词、逐页提示词、默认项与边界、生成图和内部检查结果；等待用户确认视觉稿或提出修改。
-2. `第二步｜Figma 原型`：确认后返回 Figma 文件链接、锁定的初始画布宽高与超高处理说明、Frame 清单、局部裁切/重生图素材清单、已完成的关键连线，以及至少两轮截图验收结果。
+2. `确认后｜视觉稿交付或 Figma 原型`：明确记录本次是否需要 Figma。若不需要，以确认视觉稿、逐页提示词、固定画布规格和素材/默认项说明结束；若需要，返回 Figma 文件链接、锁定的初始画布宽高与超高处理说明、Frame 清单、局部裁切/重生图素材清单、已完成的关键连线，以及至少两轮截图验收结果。
